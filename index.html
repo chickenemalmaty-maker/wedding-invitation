@@ -10,7 +10,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap');
 
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -21,8 +20,6 @@ body{
  text-align:center;
  overflow-x:hidden;
 }
-
-/* ГЛАВНЫЙ ЭКРАН */
 
 .hero{
  min-height:100vh;
@@ -91,13 +88,8 @@ h2{
  font-size:13px;
 }
 
-/* СЕКЦИИ */
-
 section{padding:85px 20px}
-
-.paper{
- background:#fffaf1;
-}
+.paper{background:#fffaf1}
 
 h3{
  font:500 43px 'Cormorant Garamond',serif;
@@ -127,8 +119,6 @@ p{line-height:1.8}
  margin-top:12px;
 }
 
-/* ОБРАТНЫЙ ОТСЧЁТ */
-
 .countdown{
  display:flex;
  justify-content:center;
@@ -148,42 +138,6 @@ p{line-height:1.8}
  letter-spacing:2px;
 }
 
-/* МУЗЫКАЛЬНАЯ КНОПКА */
-
-.music-player{
- position:fixed;
- bottom:22px;
- right:22px;
- z-index:100;
-}
-
-#musicToggle{
- width:54px;
- height:54px;
- border-radius:50%;
- border:1px solid #bd9a62;
- background:#fffaf1;
- color:#a9854f;
- font-size:27px;
- cursor:pointer;
- box-shadow:0 4px 20px #8b693d30;
- transition:.3s;
-}
-
-#musicToggle:hover{
- transform:scale(1.1);
-}
-
-#musicToggle.playing{
- animation:musicPulse 2s infinite;
-}
-
-@keyframes musicPulse{
- 50%{box-shadow:0 0 0 9px #bd9a6220}
-}
-
-/* WHATSAPP */
-
 .button{
  display:inline-block;
  padding:16px 28px;
@@ -201,8 +155,6 @@ p{line-height:1.8}
  color:#a9854f;
 }
 
-/* АНИМАЦИИ ПОЯВЛЕНИЯ */
-
 .reveal{
  opacity:0;
  transform:translateY(30px);
@@ -219,8 +171,6 @@ footer{
  background:#e9dcc8;
  font:italic 25px 'Cormorant Garamond',serif;
 }
-
-/* ЗОЛОТЫЕ ЛЕПЕСТКИ */
 
 .petal{
  position:fixed;
@@ -248,6 +198,34 @@ footer{
  to{text-shadow:0 0 30px #c69e5b}
 }
 
+.music-player{
+ position:fixed;
+ bottom:22px;
+ right:22px;
+ z-index:10000;
+}
+
+#musicToggle{
+ width:54px;
+ height:54px;
+ border-radius:50%;
+ border:1px solid #bd9a62;
+ background:#fffaf1;
+ color:#a9854f;
+ font-size:27px;
+ cursor:pointer;
+ box-shadow:0 4px 20px #8b693d30;
+ transition:.3s;
+}
+
+#musicToggle.playing{
+ animation:musicPulse 2s infinite;
+}
+
+@keyframes musicPulse{
+ 50%{box-shadow:0 0 0 9px #bd9a6220}
+}
+
 @media(max-width:450px){
  .countdown{gap:7px}
  .countdown div{min-width:58px}
@@ -269,199 +247,156 @@ footer{
 
 <body>
 
-<!-- ГЛАВНЫЙ ЭКРАН -->
-
 <header class="hero">
-
  <div class="frame"></div>
-
  <div class="content">
-
-  <div class="kicker">
-   АҚ ТІЛЕК • МАХАББАТ • БАҚЫТ
-  </div>
-
+  <div class="kicker">АҚ ТІЛЕК • МАХАББАТ • БАҚЫТ</div>
   <div class="line"></div>
-
   <p>Сіздерді шақырамыз</p>
-
   <h1>Ағила</h1>
-
   <h2>Қыз ұзату</h2>
-
   <div class="line"></div>
-
   <p class="intro">
    Өмірімнің ең әдемі сәттерінің бірінде<br>
    сіздерді жанымнан көргім келеді.
   </p>
-
-  <p class="date">
-   27 АҚПАН 2027 · 19:00
-  </p>
-
+  <p class="date">27 АҚПАН 2027 · 19:00</p>
  </div>
 </header>
 
-<!-- ПРИГЛАШЕНИЕ -->
-
 <section class="paper reveal">
-
  <p>ҚУАНЫШЫМЫЗҒА ОРТАҚ БОЛЫҢЫЗ</p>
-
  <h3>Той салтанаты</h3>
-
  <p>
   Сіздерді ақ дастарханымыздың қадірлі қонағы<br>
   болып, қуанышымызды бірге бөлісуге шақырамыз.
  </p>
 
  <div class="cards">
-
   <div class="card">
    ✧
    <strong>27 ақпан 2027</strong>
    Күні
   </div>
-
   <div class="card">
    ◷
    <strong>19:00</strong>
    Уақыты
   </div>
-
   <div class="card">
    ⌖
    <strong>Hanshaym Hall</strong>
    Мейрамхана
   </div>
-
  </div>
-
 </section>
 
-<!-- ОБРАТНЫЙ ОТСЧЁТ -->
-
 <section class="reveal">
-
  <p>ЕРЕКШЕ КҮНГЕ ДЕЙІН</p>
-
  <h3>Кері санақ</h3>
 
  <div class="countdown">
-
-  <div>
-   <strong id="days">000</strong>
-   <small>КҮН</small>
-  </div>
-
-  <div>
-   <strong id="hours">00</strong>
-   <small>САҒАТ</small>
-  </div>
-
-  <div>
-   <strong id="minutes">00</strong>
-   <small>МИНУТ</small>
-  </div>
-
-  <div>
-   <strong id="seconds">00</strong>
-   <small>СЕКУНД</small>
-  </div>
-
+  <div><strong id="days">000</strong><small>КҮН</small></div>
+  <div><strong id="hours">00</strong><small>САҒАТ</small></div>
+  <div><strong id="minutes">00</strong><small>МИНУТ</small></div>
+  <div><strong id="seconds">00</strong><small>СЕКУНД</small></div>
  </div>
-
 </section>
-
-<!-- МУЗЫКА -->
 
 <section class="paper reveal">
-
  <p>БІЗДІҢ ӘУЕНІМІЗ</p>
-
  <h3>A Thousand Years</h3>
-
  <p>Christina Perri</p>
-
- <p>
-  Әрбір әдемі сәттің өз әуені бар...
- </p>
-
+ <p>Әрбір әдемі сәттің өз әуені бар...</p>
 </section>
-
-<!-- ПОДТВЕРЖДЕНИЕ -->
 
 <section class="reveal">
-
  <p>СІЗДІ КҮТЕМІЗ!</p>
-
  <h3>Қатысуыңызды растаңыз</h3>
+ <p>Келетініңізді бізге алдын ала хабарлаңыз.</p>
 
- <p>
-  Келетініңізді бізге алдын ала хабарлаңыз.
- </p>
-
- <a
- class="button"
+ <a class="button"
  href="https://wa.me/77079262800?text=Сәлеметсіз%20бе!%20Қыз%20ұзату%20тойына%20қатысуымды%20растаймын."
- target="_blank"
- rel="noopener">
-
- WHATSAPP АРҚЫЛЫ РАСТАУ ↗
-
+ target="_blank" rel="noopener">
+ WHATSAPP АРҚЫЛЫ РАСТАУ ↗️
  </a>
-
 </section>
 
-<!-- ЗАВЕРШЕНИЕ -->
-
 <footer>
-
  Ақ тілегіміз қабыл болсын!
-
  <p style="font:11px Manrope;letter-spacing:3px">
   ҚЫЗ ҰЗАТУ · АҒИЛА · 2027
  </p>
-
 </footer>
 
-<!-- МУЗЫКАЛЬНАЯ ИКОНКА -->
- <audio id="music" src="./music.mp3" preload="auto" loop></audio>
-
-<button id="musicBtn" onclick="playMusic()">🎵</button>
-
-<script>
-function playMusic() {
-  const music = document.getElementById('music');
-  music.play().catch(error => {
-    alert('Не удалось включить музыку: ' + error.message);
-  });
-}
-</script>
-
-<div class="music-player">
-
- <button id="musicToggle" aria-label="Включить музыку">
-  ♫
- </button>
-
+<!-- YOUTUBE PLAYER -->
+<div id="youtube-player"
+ style="position:fixed;width:1px;height:1px;left:-10px;bottom:0;overflow:hidden;">
 </div>
 
-<audio id="weddingMusic" loop preload="none">
- <source src="music.mp3" type="audio/mpeg">
-</audio>
+<!-- MUSIC BUTTON -->
+<div class="music-player">
+ <button id="musicToggle" aria-label="Включить музыку">♫</button>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
 
-/* ОБРАТНЫЙ ОТСЧЁТ */
+/* YOUTUBE MUSIC */
 
-const target = new Date(
- '2027-02-27T19:00:00+05:00'
-).getTime();
+let player;
+let playerReady = false;
+
+function onYouTubeIframeAPIReady(){
+ player = new YT.Player('youtube-player',{
+  height:'1',
+  width:'1',
+  videoId:'rtOvBOTyX00',
+  playerVars:{
+   playsinline:1,
+   controls:0,
+   rel:0
+  },
+  events:{
+   onReady:function(){
+    playerReady=true;
+   },
+   onStateChange:function(event){
+    const btn=document.getElementById('musicToggle');
+
+    if(event.data===YT.PlayerState.PLAYING){
+     btn.classList.add('playing');
+     btn.textContent='Ⅱ';
+    }else{
+     btn.classList.remove('playing');
+     btn.textContent='♫';
+    }
+   }
+  }
+ });
+}
+
+document.getElementById('musicToggle').addEventListener('click',function(){
+
+ if(!playerReady){
+  alert('Музыка загружается. Попробуйте ещё раз через несколько секунд.');
+  return;
+ }
+
+ if(player.getPlayerState()===YT.PlayerState.PLAYING){
+  player.pauseVideo();
+ }else{
+  player.playVideo();
+ }
+
+});
+
+/* COUNTDOWN */
+
+const target=new Date('2027-02-27T19:00:00+05:00').getTime();
 
 function countdown(){
-
  let d=Math.max(0,target-Date.now());
 
  document.getElementById('days').textContent=
@@ -480,104 +415,37 @@ function countdown(){
 countdown();
 setInterval(countdown,1000);
 
-
-/* ПОЯВЛЕНИЕ БЛОКОВ */
+/* REVEAL */
 
 const observer=new IntersectionObserver(entries=>{
-
  entries.forEach(e=>{
-
   if(e.isIntersecting){
-
    e.target.classList.add('show');
-
    observer.unobserve(e.target);
   }
-
  });
-
 },{threshold:.15});
 
 document.querySelectorAll('.reveal').forEach(el=>{
  observer.observe(el);
 });
 
-
-/* ПАДАЮЩИЕ ЗОЛОТЫЕ ЛЕПЕСТКИ */
+/* GOLDEN PETALS */
 
 function createPetal(){
-
  const p=document.createElement('span');
-
  p.className='petal';
-
- p.textContent=['✧','❀','✦','·'][
-  Math.floor(Math.random()*4)
- ];
-
+ p.textContent=['✧','❀','✦','·'][Math.floor(Math.random()*4)];
  p.style.left=Math.random()*100+'vw';
-
  p.style.fontSize=(12+Math.random()*12)+'px';
-
  p.style.animationDuration=(8+Math.random()*8)+'s';
-
  document.body.appendChild(p);
-
  setTimeout(()=>p.remove(),17000);
 }
 
 setInterval(createPetal,700);
 
-
-/* МУЗЫКАЛЬНЫЙ ПЛЕЕР */
-
-const audio=document.getElementById('weddingMusic');
-
-const btn=document.getElementById('musicToggle');
-
-btn.onclick=async()=>{
-
- if(audio.paused){
-
-  try{
-
-   await audio.play();
-
-   btn.classList.add('playing');
-
-   btn.textContent='Ⅱ';
-
-  }catch(e){
-
-   alert('Не удалось воспроизвести музыку. Проверьте файл music.mp3');
-
-  }
-
- }else{
-
-  audio.pause();
-
-  btn.classList.remove('playing');
-
-  btn.textContent='♫';
-
- }
-
-};
-
-audio.addEventListener('ended',()=>{
- btn.classList.remove('playing');
- btn.textContent='♫';
-});
-
 </script>
-<audio id="music" loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
 
-<button onclick="document.getElementById('music').play()">
-  🎵
-</button>
 </body>
 </html>
-
