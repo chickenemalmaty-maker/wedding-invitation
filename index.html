@@ -427,6 +427,18 @@ footer{
 </footer>
 
 <!-- МУЗЫКАЛЬНАЯ ИКОНКА -->
+ <audio id="music" src="./music.mp3" preload="auto" loop></audio>
+
+<button id="musicBtn" onclick="playMusic()">🎵</button>
+
+<script>
+function playMusic() {
+  const music = document.getElementById('music');
+  music.play().catch(error => {
+    alert('Не удалось включить музыку: ' + error.message);
+  });
+}
+</script>
 
 <div class="music-player">
 
