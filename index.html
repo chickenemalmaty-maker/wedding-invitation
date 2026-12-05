@@ -1,266 +1,228 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17120e">
-  <title>Алымжан & Ағила — Свадебное приглашение</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap');
-    :root{--gold:#d9b66f;--gold2:#f4dfaa;--ink:#17120e;--cream:#f7f0e4;--muted:#c8b99e}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--ink);color:var(--cream);font-family:Manrope,Arial,sans-serif}
-    button,input,select{font:inherit}
-    .page{min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 18%,#46331d 0,#211911 38%,#120f0c 78%)}
-    .hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:38px 18px;position:relative;isolation:isolate}
-    .hero:before,.hero:after{content:"";position:absolute;inset:18px;border:1px solid rgba(217,182,111,.38);pointer-events:none}
-    .hero:after{inset:25px;border-color:rgba(217,182,111,.16)}
-    .ornament{position:absolute;color:var(--gold);font-family:serif;font-size:clamp(34px,6vw,65px);opacity:.7}
-    .ornament.tl{top:30px;left:35px}.ornament.tr{top:30px;right:35px;transform:scaleX(-1)}
-    .ornament.bl{bottom:30px;left:35px;transform:scaleY(-1)}.ornament.br{bottom:30px;right:35px;transform:scale(-1)}
-    .hero-inner{width:min(760px,100%);position:relative;z-index:1}
-    .eyebrow{letter-spacing:.35em;text-transform:uppercase;color:var(--gold2);font-size:11px}
-    h1,h2,.names,.date{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
-    h1{font-size:clamp(48px,10vw,104px);line-height:.9;margin:25px 0 16px;color:var(--gold2)}
-    .amp{font-style:italic;color:#fff0cc;font-size:.75em}
-    .hero-sub{font-family:"Cormorant Garamond",serif;font-size:clamp(21px,4vw,30px);letter-spacing:.08em;color:#f5e7c9}
-    .gold-line{width:110px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto}
-    .couple-art{width:min(330px,75vw);margin:18px auto 5px;display:block;filter:drop-shadow(0 8px 22px #0008)}
-    .date{font-size:clamp(26px,5vw,42px);letter-spacing:.16em;color:var(--gold2);margin:14px 0 6px}
-    .scroll{display:inline-block;margin-top:27px;color:var(--muted);text-decoration:none;font-size:10px;letter-spacing:.25em;text-transform:uppercase}
-    .scroll span{display:block;font-size:22px;color:var(--gold);margin-top:8px;animation:float 1.8s infinite}
-    @keyframes float{50%{transform:translateY(6px)}}
-    section{padding:86px 20px}
-    .section-inner{max-width:850px;margin:auto;text-align:center}
-    .kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-    h2{font-size:clamp(38px,7vw,60px);color:var(--gold2);margin:12px 0 18px}
-    .intro{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,3vw,26px);line-height:1.55;color:#e8dcc7;max-width:650px;margin:0 auto}
-    .details{background:linear-gradient(180deg,#17120e,#21180f 50%,#17120e);border-top:1px solid #8e6d38;border-bottom:1px solid #8e6d38}
-    .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:38px auto 0;max-width:680px}
-    .detail-card{border:1px solid rgba(217,182,111,.42);padding:28px 16px;background:rgba(255,255,255,.025)}
-    .detail-icon{font-size:25px;color:var(--gold);margin-bottom:12px}
-    .detail-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-    .detail-value{font-family:"Cormorant Garamond",serif;font-size:29px;color:var(--gold2);margin-top:8px}
-    .detail-small{font-size:13px;color:#d7c9b2;margin-top:5px}
-    .countdown{display:flex;justify-content:center;gap:clamp(10px,4vw,32px);margin:32px 0 0}
-    .time{min-width:58px}
-    .time strong{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(34px,7vw,52px);font-weight:400;color:var(--gold2)}
-    .time span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-    .rsvp{background:radial-gradient(ellipse at 50% 0,#3a2a18,#17120e 65%)}
-    .rsvp-form{max-width:460px;margin:32px auto 0;text-align:left}
-    .rsvp-form label{display:block;font-size:11px;letter-spacing:.1em;color:var(--muted);margin:16px 0 7px}
-    .rsvp-form input,.rsvp-form select{width:100%;padding:14px 15px;background:#211a13;border:1px solid #80643a;color:var(--cream);outline:none;border-radius:0}
-    .rsvp-form input:focus,.rsvp-form select:focus{border-color:var(--gold)}
-    .btn{display:inline-block;border:1px solid var(--gold);background:linear-gradient(135deg,#f1d99e,#b88d48);color:#1b140c;padding:15px 25px;letter-spacing:.12em;text-transform:uppercase;font-size:10px;font-weight:600;cursor:pointer;transition:.25s}
-    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #0006}
-    .rsvp-form .btn{width:100%;margin-top:22px}
-    .music-btn{position:fixed;right:18px;bottom:18px;z-index:10;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:#21180feF;color:var(--gold2);font-size:18px;cursor:pointer;box-shadow:0 4px 18px #0008}
-    .music-btn.playing{background:var(--gold);color:#1b140c}
-    footer{text-align:center;padding:28px 15px 42px;color:#a9987d;font-family:"Cormorant Garamond",serif;font-size:20px}
-    footer b{color:var(--gold2);font-weight:400}
-    @media(max-width:560px){.hero:before{inset:12px}.hero:after{inset:18px}.ornament.tl,.ornament.tr{top:18px}.ornament.bl,.ornament.br{bottom:18px}.ornament.tl,.ornament.bl{left:20px}.ornament.tr,.ornament.br{right:20px}.detail-grid{grid-template-columns:1fr}.detail-card{padding:22px 12px}section{padding:68px 18px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Қыз ұзату — Ағила</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f8f1e6;color:#755b3c;
+ font-family:Manrope,sans-serif;text-align:center;
+ overflow-x:hidden
+}
+.hero{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;position:relative;padding:30px;
+ background:radial-gradient(circle,#fffdf7,#eee0c9);
+ overflow:hidden
+}
+.frame{
+ position:absolute;inset:16px;
+ border:1px solid #bd9a62;
+}
+.content{position:relative;z-index:2;animation:appear 2s ease}
+.kicker{letter-spacing:5px;font-size:11px}
+h1{
+ font:500 clamp(75px,15vw,130px) 'Cormorant Garamond',serif;
+ margin:30px 0 0;color:#a17c49;
+ animation:glow 3s infinite alternate
+}
+h2{
+ font:500 38px 'Cormorant Garamond',serif;
+ margin:15px 0 30px
+}
+.line{
+ width:100px;height:1px;background:#bd9a62;
+ margin:25px auto
+}
+.intro{
+ font:22px/1.6 'Cormorant Garamond',serif
+}
+.date{letter-spacing:3px;font-size:13px}
+section{padding:85px 20px}
+.paper{background:#fffaf1}
+h3{
+ font:500 43px 'Cormorant Garamond',serif;
+ margin:15px
+}
+p{line-height:1.8}
+.cards{
+ display:flex;justify-content:center;
+ flex-wrap:wrap;gap:15px;margin-top:35px
+}
+.card{
+ border:1px solid #dfcba9;padding:25px;
+ min-width:150px;background:#fffdf8
+}
+.card strong{
+ display:block;font:24px 'Cormorant Garamond',serif;
+ margin-top:12px
+}
+.countdown{
+ display:flex;justify-content:center;gap:15px;
+ margin:35px 0
+}
+.countdown div{min-width:65px}
+.countdown strong{
+ display:block;font:42px 'Cormorant Garamond',serif
+}
+.countdown small{font-size:10px;letter-spacing:2px}
+.button{
+ display:inline-block;padding:16px 28px;
+ background:#a9854f;color:white;text-decoration:none;
+ letter-spacing:2px;font-size:11px;
+ transition:.3s;border:1px solid #a9854f
+}
+.button:hover{background:transparent;color:#a9854f}
+.music{
+ border:1px solid #bd9a62;padding:15px 25px;
+ background:transparent;color:#795b32;
+ font:14px Manrope;cursor:pointer
+}
+.reveal{
+ opacity:0;transform:translateY(30px);
+ transition:1s
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+.petal{
+ position:fixed;top:-30px;z-index:5;
+ color:#c6a16a;pointer-events:none;
+ animation:fall linear forwards
+}
+footer{
+ padding:40px;background:#e9dcc8;
+ font:italic 25px 'Cormorant Garamond',serif
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(40px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes glow{
+ from{text-shadow:0 0 5px #d4b77f}
+ to{text-shadow:0 0 30px #c69e5b}
+}
+@keyframes fall{
+ to{transform:translate(70px,110vh) rotate(600deg);opacity:0}
+}
+@media(max-width:450px){
+ .countdown{gap:7px}
+ .countdown div{min-width:58px}
+ .countdown strong{font-size:34px}
+}
+</style>
 </head>
 <body>
-<div class="page">
-  <header class="hero" id="top">
-    <span class="ornament tl">❧</span><span class="ornament tr">❧</span>
-    <span class="ornament bl">❧</span><span class="ornament br">❧</span>
-    <div class="hero-inner">
-      <div class="eyebrow">Приглашение на свадьбу</div>
-      <h1>Алымжан <span class="amp">&</span><br>Ағила</h1>
-      <div class="hero-sub">Два сердца. Одна история. Навсегда.</div>
-      <div class="gold-line"></div>
-      <!-- Иллюстрация молодожёнов в виде авторского SVG-рисунка -->
-      <svg class="couple-art" viewBox="0 0 360 250" role="img" aria-label="Золотая иллюстрация жениха и невесты">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c5"/><stop offset=".48" stop-color="#d9b66f"/><stop offset="1" stop-color="#9a6d32"/></linearGradient>
-        </defs>
-        <path d="M42 224 Q180 195 318 224" fill="none" stroke="url(#g)" stroke-width="1" opacity=".7"/>
-        <path d="M88 226 Q105 174 132 155 Q151 143 161 149 Q176 156 177 181 L185 226Z" fill="none" stroke="url(#g)" stroke-width="2"/>
-        <path d="M105 180 Q79 199 73 226 M148 155 Q143 184 151 226" fill="none" stroke="url(#g)" stroke-width="1.5"/>
-        <path d="M131 143 Q113 126 119 102 Q124 79 145 78 Q166 78 171 103 Q175 127 155 144 Q143 152 131 143Z" fill="none" stroke="url(#g)" stroke-width="2"/>
-        <path d="M119 105 Q105 65 143 57 Q177 57 177 99 Q165 82 151 78 Q137 93 119 105Z" fill="url(#g)" opacity=".85"/>
-        <path d="M120 105 Q102 147 91 181" fill="none" stroke="url(#g)" stroke-width="1.3" opacity=".8"/>
-        <path d="M178 226 Q184 174 199 151 Q211 135 233 145 Q258 158 275 226Z" fill="none" stroke="url(#g)" stroke-width="2"/>
-        <path d="M197 151 Q183 184 193 226 M234 147 Q252 182 258 226" fill="none" stroke="url(#g)" stroke-width="1.5"/>
-        <path d="M204 139 Q188 121 193 96 Q198 72 220 72 Q243 73 246 99 Q248 126 227 141 Q215 148 204 139Z" fill="none" stroke="url(#g)" stroke-width="2"/>
-        <path d="M194 100 Q188 59 222 53 Q251 57 250 96 Q235 78 220 76 Q208 91 194 100Z" fill="url(#g)" opacity=".9"/>
-        <path d="M198 94 Q174 127 178 171" fill="none" stroke="url(#g)" stroke-width="1.3" opacity=".7"/>
-        <path d="M160 158 Q179 144 197 157" fill="none" stroke="url(#g)" stroke-width="2"/>
-        <path d="M172 153 Q179 161 187 153" fill="none" stroke="#f4dfaa" stroke-width="1.5"/>
-        <path d="M180 32 l4 9 9 4-9 4-4 9-4-9-9-4 9-4z M seventy 55" fill="url(#g)" opacity=".9"/>
-        <circle cx="70" cy="86" r="2" fill="#f4dfaa"/><circle cx="291" cy="74" r="2" fill="#f4dfaa"/><circle cx="278" cy="116" r="1.5" fill="#f4dfaa"/>
-      </svg>
-      <div class="date">03 · 03 · 2027</div>
-      <div class="eyebrow">Будем счастливы разделить этот день с вами</div>
-      <a class="scroll" href="#invitation">Открыть приглашение <span>⌄</span></a>
-    </div>
-  </header>
 
-  <section id="invitation">
-    <div class="section-inner">
-      <div class="kicker">Дорогие родные и близкие</div>
-      <h2>Мы женимся!</h2>
-      <div class="gold-line"></div>
-      <p class="intro">В нашей жизни начинается новая, прекрасная глава. И мы хотим, чтобы рядом в этот особенный день были самые дорогие нам люди. С любовью приглашаем вас разделить радость нашего торжества!</p>
-    </div>
-  </section>
+<header class="hero">
+ <div class="frame"></div>
+ <div class="content">
+  <div class="kicker">АҚ ТІЛЕК • МАХАББАТ • БАҚЫТ</div>
+  <div class="line"></div>
+  <p>Сіздерді шақырамыз</p>
+  <h1>Ағила</h1>
+  <h2>Қыз ұзату</h2>
+  <div class="line"></div>
+  <p class="intro">
+   Өмірімнің ең әдемі сәттерінің бірінде<br>
+   сіздерді жанымнан көргім келеді.
+  </p>
+  <p class="date">27 АҚПАН 2027 · 19:00</p>
+ </div>
+</header>
 
-  <section class="details" id="details">
-    <div class="section-inner">
-      <div class="kicker">Сохраните дату</div>
-      <h2>Ждём вас</h2>
-      <div class="detail-grid">
-        <div class="detail-card">
-          <div class="detail-icon">✧</div>
-          <div class="detail-label">Дата</div>
-          <div class="detail-value">3 марта 2027</div>
-          <div class="detail-small">Среда</div>
-        </div>
-        <div class="detail-card">
-          <div class="detail-icon">◷</div>
-          <div class="detail-label">Начало</div>
-          <div class="detail-value">18:00</div>
-          <div class="detail-small">Просим не опаздывать</div>
-        </div>
-        <div class="detail-card" style="grid-column:1/-1">
-          <div class="detail-icon">⌖</div>
-          <div class="detail-label">Место проведения</div>
-          <div class="detail-value">Ресторан Royal</div>
-          <div class="detail-small">Будем ждать вас по этому адресу</div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="paper reveal">
+ <p>ҚУАНЫШЫМЫЗҒА ОРТАҚ БОЛЫҢЫЗ</p>
+ <h3>Той салтанаты</h3>
+ <p>Сіздерді ақ дастарханымыздың қадірлі қонағы<br>
+ болып, қуанышымызды бірге бөлісуге шақырамыз.</p>
 
-  <section>
-    <div class="section-inner">
-      <div class="kicker">До нашей встречи осталось</div>
-      <h2>Обратный отсчёт</h2>
-      <div class="countdown" aria-label="Обратный отсчёт до свадьбы">
-        <div class="time"><strong id="days">000</strong><span>дней</span></div>
-        <div class="time"><strong id="hours">00</strong><span>часов</span></div>
-        <div class="time"><strong id="minutes">00</strong><span>минут</span></div>
-        <div class="time"><strong id="seconds">00</strong><span>секунд</span></div>
-      </div>
-    </div>
-  </section>
+ <div class="cards">
+  <div class="card">✧<strong>27 ақпан</strong>Күні</div>
+  <div class="card">◷<strong>19:00</strong>Уақыты</div>
+  <div class="card">⌖<strong>Hanshaym Hall</strong>Мейрамхана</div>
+ </div>
+</section>
 
-  <section class="rsvp" id="rsvp">
-    <div class="section-inner">
-      <div class="kicker">Пожалуйста, ответьте</div>
-      <h2>Вы будете с нами?</h2>
-      <p class="intro">Будем благодарны, если вы сообщите нам о своём присутствии.</p>
-      <form class="rsvp-form" id="rsvpForm">
-        <label for="guest">Ваше имя</label>
-        <input id="guest" name="guest" placeholder="Введите ваше имя" required>
-        <fieldset style="border:0;padding:0;margin:16px 0 0">
-          <legend style="font-size:11px;letter-spacing:.1em;color:var(--muted);margin-bottom:12px">Будете ли вы на свадьбе?</legend>
-          <label style="display:flex;align-items:center;gap:10px;border:1px solid rgba(217,182,111,.45);padding:14px;margin:9px 0;color:var(--cream);cursor:pointer">
-            <input type="radio" name="attendance" value="Да, с радостью приду!" required style="width:auto;accent-color:#d9b66f">
-            <span>💍 Да, с радостью приду!</span>
-          </label>
-          <label style="display:flex;align-items:center;gap:10px;border:1px solid rgba(217,182,111,.45);padding:14px;margin:9px 0;color:var(--cream);cursor:pointer">
-            <input type="radio" name="attendance" value="К сожалению, не смогу прийти" style="width:auto;accent-color:#d9b66f">
-            <span>🤍 К сожалению, не смогу прийти</span>
-          </label>
-        </fieldset>
-        <button class="btn" type="submit">Отправить ответ</button>
-      </form>
-      <p id="rsvpMessage" style="color:var(--gold2);font-size:13px;min-height:20px;margin-top:18px"></p>
-    </div>
-  </section>
+<section class="reveal">
+ <p>ЕРЕКШЕ КҮНГЕ ДЕЙІН</p>
+ <h3>Кері санақ</h3>
+ <div class="countdown">
+  <div><strong id="days">000</strong><small>КҮН</small></div>
+  <div><strong id="hours">00</strong><small>САҒАТ</small></div>
+  <div><strong id="minutes">00</strong><small>МИНУТ</small></div>
+  <div><strong id="seconds">00</strong><small>СЕКУНД</small></div>
+ </div>
+</section>
 
-  <footer>С любовью, <b>Алымжан & Ағила</b> · 03.03.2027</footer>
-</div>
+<section class="paper reveal">
+ <p>БІЗДІҢ ӘУЕНІМІЗ</p>
+ <h3>A Thousand Years</h3>
+ <p>Christina Perri</p>
+ <button class="music" onclick="window.open('https://www.youtube.com/results?search_query=Christina+Perri+A+Thousand+Years','_blank')">
+ ♫ ТЫҢДАУ
+ </button>
+</section>
 
-<button class="music-btn" id="musicButton" aria-label="Включить свадебную мелодию" title="Включить музыку">♫</button>
+<section class="reveal">
+ <p>СІЗДІ КҮТЕМІЗ!</p>
+ <h3>Қатысуыңызды растаңыз</h3>
+ <p>Келетініңізді бізге алдын ала хабарлаңыз.</p>
+ <a class="button"
+ href="https://wa.me/77079262800?text=Сәлеметсіз%20бе!%20Қыз%20ұзату%20тойына%20қатысуымды%20растаймын."
+ target="_blank">
+ WHATSAPP АРҚЫЛЫ РАСТАУ ↗️
+ </a>
+</section>
+
+<footer>
+ Ақ тілегіміз қабыл болсын!
+ <p style="font:11px Manrope;letter-spacing:3px">
+ ҚЫЗ ҰЗАТУ · АҒИЛА · 2027
+ </p>
+</footer>
+
 <script>
-  // Обратный отсчёт до 3 марта 2027 года, 18:00 по местному времени
-  const weddingDate = new Date(2027, 2, 3, 18, 0, 0).getTime();
-  const pad = n => String(n).padStart(2, "0");
-  function updateCountdown(){
-    let diff = weddingDate - Date.now();
-    if(diff <= 0){
-      document.getElementById("days").textContent = "000";
-      document.getElementById("hours").textContent = "00";
-      document.getElementById("minutes").textContent = "00";
-      document.getElementById("seconds").textContent = "00";
-      return;
-    }
-    const d = Math.floor(diff / 86400000); diff %= 86400000;
-    const h = Math.floor(diff / 3600000); diff %= 3600000;
-    const m = Math.floor(diff / 60000); diff %= 60000;
-    const s = Math.floor(diff / 1000);
-    document.getElementById("days").textContent = String(d).padStart(3,"0");
-    document.getElementById("hours").textContent = pad(h);
-    document.getElementById("minutes").textContent = pad(m);
-    document.getElementById("seconds").textContent = pad(s);
+const target = new Date('2027-02-27T19:00:00+05:00').getTime();
+
+function countdown(){
+ let d=Math.max(0,target-Date.now());
+ document.getElementById('days').textContent=
+ String(Math.floor(d/86400000)).padStart(3,'0');
+ document.getElementById('hours').textContent=
+ String(Math.floor(d%86400000/3600000)).padStart(2,'0');
+ document.getElementById('minutes').textContent=
+ String(Math.floor(d%3600000/60000)).padStart(2,'0');
+ document.getElementById('seconds').textContent=
+ String(Math.floor(d%60000/1000)).padStart(2,'0');
+}
+countdown();
+setInterval(countdown,1000);
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(e.isIntersecting){
+   e.target.classList.add('show');
+   observer.unobserve(e.target);
   }
-  updateCountdown(); setInterval(updateCountdown,1000);
+ });
+},{threshold:.15});
 
-  // Небольшая оригинальная свадебная мелодия синтезируется браузером.
-  // Музыка запускается только после нажатия пользователя.
-  let audioContext, musicTimer, noteIndex = 0, playing = false;
-  const melody = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
-  function playNote(){
-    if(!playing || !audioContext) return;
-    const now = audioContext.currentTime;
-    const osc = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    osc.type = "sine";
-    osc.frequency.value = melody[noteIndex % melody.length];
-    gain.gain.setValueAtTime(0.0001,now);
-    gain.gain.exponentialRampToValueAtTime(0.075,now+0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001,now+0.8);
-    osc.connect(gain); gain.connect(audioContext.destination);
-    osc.start(now); osc.stop(now+0.85);
-    noteIndex++;
-  }
-  const musicButton = document.getElementById("musicButton");
-  musicButton.addEventListener("click", async () => {
-    if(!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    if(audioContext.state === "suspended") await audioContext.resume();
-    playing = !playing;
-    musicButton.classList.toggle("playing",playing);
-    musicButton.textContent = playing ? "Ⅱ" : "♫";
-    musicButton.setAttribute("aria-label",playing ? "Выключить музыку" : "Включить свадебную мелодию");
-    if(playing){ playNote(); musicTimer = setInterval(playNote,520); }
-    else { clearInterval(musicTimer); }
-  });
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-  document.getElementById("rsvpForm").addEventListener("submit", e => {
-    e.preventDefault();
-
-    const form = e.currentTarget;
-    const guest = form.elements["guest"].value.trim();
-    const selectedAnswer = form.querySelector('input[name="attendance"]:checked');
-
-    if (!guest || !selectedAnswer) {
-      document.getElementById("rsvpMessage").textContent =
-        "Пожалуйста, укажите имя и выберите один из вариантов ответа.";
-      return;
-    }
-
-    const answer = selectedAnswer.value;
-    const organizerPhone = "77075879095";
-    const message =
-      `Ответ на свадебное приглашение Алымжана и Ағилы\n` +
-      `Имя гостя: ${guest}\n` +
-      `Ответ: ${answer}`;
-
-    document.getElementById("rsvpMessage").textContent =
-      "Сейчас откроется WhatsApp. Нажмите «Отправить» в открывшемся чате, чтобы организаторы получили ответ.";
-
-    const whatsappUrl =
-      "https://wa.me/" + organizerPhone + "?text=" + encodeURIComponent(message);
-
-    // Открываем WhatsApp в этой же вкладке: так браузер не блокирует переход как всплывающее окно.
-    window.location.href = whatsappUrl;
-  });
+function createPetal(){
+ const p=document.createElement('span');
+ p.className='petal';
+ p.textContent=['✧','❀','✦','·'][Math.floor(Math.random()*4)];
+ p.style.left=Math.random()*100+'vw';
+ p.style.fontSize=(12+Math.random()*12)+'px';
+ p.style.animationDuration=(8+Math.random()*8)+'s';
+ document.body.appendChild(p);
+ setTimeout(()=>p.remove(),17000);
+}
+setInterval(createPetal,700);
 </script>
 </body>
 </html>
