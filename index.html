@@ -6,11 +6,19 @@
 <meta name="theme-color" content="#f8f1e6">
 <title>Қыз ұзату — Ағила</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500&display=swap');
+
+*{
+ box-sizing:border-box;
+}
+
+html{
+ scroll-behavior:smooth;
+}
 
 body{
  margin:0;
@@ -20,6 +28,168 @@ body{
  text-align:center;
  overflow-x:hidden;
 }
+
+/* =========================
+   ОТКРЫТИЕ КОНВЕРТА
+========================= */
+
+.intro-screen{
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ background:radial-gradient(circle,#fffdf7,#ead9bd);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ overflow:hidden;
+ transition:opacity 1.2s ease,visibility 1.2s ease;
+}
+
+.intro-screen.hide{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+
+.intro-text{
+ font:italic 26px 'Cormorant Garamond',serif;
+ letter-spacing:2px;
+ margin-bottom:45px;
+ color:#987448;
+ animation:softAppear 2s ease;
+}
+
+.envelope-area{
+ position:relative;
+ width:290px;
+ height:210px;
+ perspective:1000px;
+}
+
+.envelope{
+ position:absolute;
+ width:100%;
+ height:100%;
+ background:#d9c09a;
+ border-radius:5px;
+ box-shadow:0 20px 50px #795b3830;
+}
+
+.envelope-back{
+ position:absolute;
+ inset:0;
+ background:#e5cfaa;
+}
+
+.envelope-letter{
+ position:absolute;
+ width:85%;
+ height:85%;
+ left:7.5%;
+ top:5%;
+ background:#fffaf0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ z-index:2;
+ transition:transform 1.4s ease;
+ box-shadow:0 2px 10px #00000010;
+}
+
+.envelope-letter span{
+ font:italic 29px 'Cormorant Garamond',serif;
+ color:#a17c49;
+}
+
+.envelope-letter small{
+ letter-spacing:3px;
+ font-size:9px;
+ margin-top:12px;
+}
+
+.envelope-front{
+ position:absolute;
+ inset:0;
+ z-index:4;
+ background:#c8a779;
+ clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+}
+
+.envelope-flap{
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ height:60%;
+ background:#b89562;
+ clip-path:polygon(0 0,100% 0,50% 100%);
+ transform-origin:top;
+ transition:transform 1s ease;
+ z-index:5;
+}
+
+.seal{
+ position:absolute;
+ left:50%;
+ top:48%;
+ transform:translate(-50%,-50%);
+ width:48px;
+ height:48px;
+ border-radius:50%;
+ background:#a17c49;
+ color:#fff6e8;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font:25px 'Cormorant Garamond',serif;
+ z-index:6;
+ box-shadow:0 3px 10px #73522d50;
+ transition:opacity .4s ease;
+}
+
+.envelope-area.open .envelope-flap{
+ transform:rotateX(180deg);
+ z-index:1;
+}
+
+.envelope-area.open .seal{
+ opacity:0;
+}
+
+.envelope-area.open .envelope-letter{
+ transform:translateY(-125px);
+}
+
+.open-button{
+ margin-top:55px;
+ padding:15px 32px;
+ border:1px solid #b89562;
+ background:transparent;
+ color:#85663e;
+ font-family:Manrope,sans-serif;
+ letter-spacing:3px;
+ font-size:11px;
+ cursor:pointer;
+ transition:.4s;
+}
+
+.open-button:hover{
+ background:#b89562;
+ color:white;
+}
+
+.intro-hint{
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:18px;
+ color:#a68a65;
+}
+
+/* =========================
+   ГЛАВНЫЙ ЭКРАН
+========================= */
 
 .hero{
  min-height:100vh;
@@ -39,15 +209,20 @@ body{
  pointer-events:none;
 }
 
-.frame:before,.frame:after{
+.frame:before,
+.frame:after{
  content:"❧";
  position:absolute;
  top:10px;
  color:#bd9a62;
  font-size:30px;
 }
+
 .frame:before{left:12px}
-.frame:after{right:12px;transform:scaleX(-1)}
+.frame:after{
+ right:12px;
+ transform:scaleX(-1);
+}
 
 .content{
  position:relative;
@@ -88,15 +263,26 @@ h2{
  font-size:13px;
 }
 
-section{padding:85px 20px}
-.paper{background:#fffaf1}
+/* =========================
+   СЕКЦИИ
+========================= */
+
+section{
+ padding:85px 20px;
+}
+
+.paper{
+ background:#fffaf1;
+}
 
 h3{
  font:500 43px 'Cormorant Garamond',serif;
  margin:15px;
 }
 
-p{line-height:1.8}
+p{
+ line-height:1.8;
+}
 
 .cards{
  display:flex;
@@ -111,6 +297,12 @@ p{line-height:1.8}
  padding:25px;
  min-width:150px;
  background:#fffdf8;
+ transition:transform .4s,box-shadow .4s;
+}
+
+.card:hover{
+ transform:translateY(-8px);
+ box-shadow:0 12px 25px #8b693d15;
 }
 
 .card strong{
@@ -119,6 +311,10 @@ p{line-height:1.8}
  margin-top:12px;
 }
 
+/* =========================
+   ОБРАТНЫЙ ОТСЧЁТ
+========================= */
+
 .countdown{
  display:flex;
  justify-content:center;
@@ -126,7 +322,9 @@ p{line-height:1.8}
  margin:35px 0;
 }
 
-.countdown div{min-width:65px}
+.countdown div{
+ min-width:65px;
+}
 
 .countdown strong{
  display:block;
@@ -138,7 +336,9 @@ p{line-height:1.8}
  letter-spacing:2px;
 }
 
-/* МУЗЫКА */
+/* =========================
+   МУЗЫКА
+========================= */
 
 .music-player{
  position:fixed;
@@ -160,30 +360,37 @@ p{line-height:1.8}
  transition:.3s;
 }
 
-#musicToggle:hover{transform:scale(1.1)}
+#musicToggle:hover{
+ transform:scale(1.1);
+}
 
 #musicToggle.playing{
  animation:musicPulse 2s infinite;
 }
 
 @keyframes musicPulse{
- 50%{box-shadow:0 0 0 9px #bd9a6220}
+ 50%{
+  box-shadow:0 0 0 9px #bd9a6220;
+ }
 }
 
-/* НЕБОЛЬШОЙ YOUTUBE-ПЛЕЕР */
+/* YouTube player */
 
 .youtube-container{
  position:fixed;
- bottom:90px;
- right:15px;
  width:200px;
- height:113px;
- z-index:99;
+ height:200px;
+ right:0;
+ bottom:0;
+ z-index:-1;
  opacity:0.01;
  pointer-events:none;
  overflow:hidden;
- border-radius:10px;
 }
+
+/* =========================
+   WHATSAPP
+========================= */
 
 .button{
  display:inline-block;
@@ -202,10 +409,14 @@ p{line-height:1.8}
  color:#a9854f;
 }
 
+/* =========================
+   ПОЯВЛЕНИЕ СЕКЦИЙ
+========================= */
+
 .reveal{
  opacity:0;
- transform:translateY(30px);
- transition:1s;
+ transform:translateY(35px);
+ transition:opacity 1.2s ease,transform 1.2s ease;
 }
 
 .reveal.show{
@@ -219,30 +430,62 @@ footer{
  font:italic 25px 'Cormorant Garamond',serif;
 }
 
+/* =========================
+   ПАДАЮЩИЕ ЛЕПЕСТКИ
+========================= */
+
 .petal{
  position:fixed;
- top:-30px;
- z-index:5;
+ top:-40px;
+ z-index:20;
  color:#c6a16a;
  pointer-events:none;
  animation:fall linear forwards;
+ text-shadow:0 2px 5px #bd9a6230;
 }
 
 @keyframes fall{
- to{
-  transform:translate(70px,110vh) rotate(600deg);
+ 0%{
+  transform:translate3d(0,-5vh,0) rotate(0deg);
+  opacity:0;
+ }
+ 10%{opacity:.9}
+ 90%{opacity:.8}
+ 100%{
+  transform:translate3d(100px,110vh,0) rotate(650deg);
   opacity:0;
  }
 }
 
+/* =========================
+   АНИМАЦИИ
+========================= */
+
 @keyframes appear{
- from{opacity:0;transform:translateY(40px)}
- to{opacity:1;transform:translateY(0)}
+ from{
+  opacity:0;
+  transform:translateY(40px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
 }
 
 @keyframes glow{
  from{text-shadow:0 0 5px #d4b77f}
  to{text-shadow:0 0 30px #c69e5b}
+}
+
+@keyframes softAppear{
+ from{
+  opacity:0;
+  transform:translateY(15px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
 }
 
 @media(max-width:450px){
@@ -251,10 +494,13 @@ footer{
  .countdown strong{font-size:34px}
  .hero{padding:25px}
  section{padding:70px 15px}
+ .intro-text{font-size:23px}
 }
 
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{
+ *,
+ *:before,
+ *:after{
   animation-duration:.01ms!important;
   animation-iteration-count:1!important;
   scroll-behavior:auto!important;
@@ -266,10 +512,54 @@ footer{
 
 <body>
 
+<!-- =========================
+     КОНВЕРТ
+========================= -->
+
+<div class="intro-screen" id="introScreen">
+
+ <div class="intro-text">
+  Для Вас особенное приглашение
+ </div>
+
+ <div class="envelope-area" id="envelope">
+
+  <div class="envelope">
+   <div class="envelope-back"></div>
+
+   <div class="envelope-letter">
+    <span>Ағила</span>
+    <small>ҚЫЗ ҰЗАТУ · 2027</small>
+   </div>
+
+   <div class="envelope-front"></div>
+   <div class="envelope-flap"></div>
+
+   <div class="seal">А</div>
+  </div>
+
+ </div>
+
+ <button class="open-button" id="openInvitation">
+  АШУ · ОТКРЫТЬ ПРИГЛАШЕНИЕ
+ </button>
+
+ <div class="intro-hint">
+  СІЗДЕРГЕ АРНАЛҒАН АҚ ТІЛЕКПЕН
+ </div>
+
+</div>
+
+<!-- =========================
+     ГЛАВНЫЙ ЭКРАН
+========================= -->
+
 <header class="hero">
+
  <div class="frame"></div>
 
  <div class="content">
+
   <div class="kicker">
    АҚ ТІЛЕК • МАХАББАТ • БАҚЫТ
   </div>
@@ -279,6 +569,7 @@ footer{
   <p>Сіздерді шақырамыз</p>
 
   <h1>Ағила</h1>
+
   <h2>Қыз ұзату</h2>
 
   <div class="line"></div>
@@ -291,11 +582,19 @@ footer{
   <p class="date">
    27 АҚПАН 2027 · 19:00
   </p>
+
  </div>
+
 </header>
 
+<!-- =========================
+     ПРИГЛАШЕНИЕ
+========================= -->
+
 <section class="paper reveal">
+
  <p>ҚУАНЫШЫМЫЗҒА ОРТАҚ БОЛЫҢЫЗ</p>
+
  <h3>Той салтанаты</h3>
 
  <p>
@@ -304,6 +603,7 @@ footer{
  </p>
 
  <div class="cards">
+
   <div class="card">
    ✧
    <strong>27 ақпан 2027</strong>
@@ -321,14 +621,23 @@ footer{
    <strong>Hanshaym Hall</strong>
    Мейрамхана
   </div>
+
  </div>
+
 </section>
 
+<!-- =========================
+     ОБРАТНЫЙ ОТСЧЁТ
+========================= -->
+
 <section class="reveal">
+
  <p>ЕРЕКШЕ КҮНГЕ ДЕЙІН</p>
+
  <h3>Кері санақ</h3>
 
  <div class="countdown">
+
   <div>
    <strong id="days">000</strong>
    <small>КҮН</small>
@@ -348,52 +657,111 @@ footer{
    <strong id="seconds">00</strong>
    <small>СЕКУНД</small>
   </div>
+
  </div>
+
 </section>
+
+<!-- =========================
+     МУЗЫКАЛЬНАЯ СЕКЦИЯ
+========================= -->
 
 <section class="paper reveal">
+
  <p>БІЗДІҢ ӘУЕНІМІЗ</p>
+
  <h3>A Thousand Years</h3>
+
  <p>Christina Perri</p>
- <p>Әрбір әдемі сәттің өз әуені бар...</p>
+
+ <p>
+  Әрбір әдемі сәттің өз әуені бар...
+ </p>
+
 </section>
 
+<!-- =========================
+     ПОДТВЕРЖДЕНИЕ
+========================= -->
+
 <section class="reveal">
+
  <p>СІЗДІ КҮТЕМІЗ!</p>
+
  <h3>Қатысуыңызды растаңыз</h3>
 
- <p>Келетініңізді бізге алдын ала хабарлаңыз.</p>
+ <p>
+  Келетініңізді бізге алдын ала хабарлаңыз.
+ </p>
 
  <a
   class="button"
   href="https://wa.me/77079262800?text=Сәлеметсіз%20бе!%20Қыз%20ұзату%20тойына%20қатысуымды%20растаймын."
   target="_blank"
   rel="noopener">
+
   WHATSAPP АРҚЫЛЫ РАСТАУ ↗️
+
  </a>
+
 </section>
 
+<!-- =========================
+     ЗАВЕРШЕНИЕ
+========================= -->
+
 <footer>
+
  Ақ тілегіміз қабыл болсын!
 
  <p style="font:11px Manrope;letter-spacing:3px">
   ҚЫЗ ҰЗАТУ · АҒИЛА · 2027
  </p>
+
 </footer>
 
-<!-- YOUTUBE PLAYER -->
+<!-- =========================
+     МУЗЫКА YOUTUBE
+========================= -->
 
 <div class="youtube-container">
  <div id="youtubePlayer"></div>
 </div>
 
 <div class="music-player">
- <button id="musicToggle" aria-label="Включить музыку">♫</button>
+ <button id="musicToggle" aria-label="Включить музыку">
+  ♫
+ </button>
 </div>
 
 <script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
+
+/* ОТКРЫТИЕ КОНВЕРТА */
+
+const openButton = document.getElementById('openInvitation');
+const envelope = document.getElementById('envelope');
+const introScreen = document.getElementById('introScreen');
+
+let invitationOpened = false;
+
+openButton.addEventListener('click',function(){
+
+ if(invitationOpened) return;
+
+ invitationOpened = true;
+
+ envelope.classList.add('open');
+ openButton.textContent = 'С ЛЮБОВЬЮ · АҒИЛА';
+
+ setTimeout(()=>{
+  introScreen.classList.add('hide');
+  window.scrollTo({top:0,behavior:'smooth'});
+ },1800);
+
+});
+
 
 /* ОБРАТНЫЙ ОТСЧЁТ */
 
@@ -402,34 +770,42 @@ const target = new Date(
 ).getTime();
 
 function countdown(){
- const remaining = Math.max(0, target - Date.now());
+
+ const remaining = Math.max(0,target-Date.now());
 
  document.getElementById('days').textContent =
-  String(Math.floor(remaining / 86400000)).padStart(3,'0');
+ String(Math.floor(remaining/86400000)).padStart(3,'0');
 
  document.getElementById('hours').textContent =
-  String(Math.floor(remaining % 86400000 / 3600000)).padStart(2,'0');
+ String(Math.floor(remaining%86400000/3600000)).padStart(2,'0');
 
  document.getElementById('minutes').textContent =
-  String(Math.floor(remaining % 3600000 / 60000)).padStart(2,'0');
+ String(Math.floor(remaining%3600000/60000)).padStart(2,'0');
 
  document.getElementById('seconds').textContent =
-  String(Math.floor(remaining % 60000 / 1000)).padStart(2,'0');
+ String(Math.floor(remaining%60000/1000)).padStart(2,'0');
+
 }
 
 countdown();
 setInterval(countdown,1000);
 
 
-/* ПОЯВЛЕНИЕ БЛОКОВ */
+/* ПОЯВЛЕНИЕ СЕКЦИЙ */
 
 const observer = new IntersectionObserver(entries=>{
+
  entries.forEach(entry=>{
+
   if(entry.isIntersecting){
+
    entry.target.classList.add('show');
    observer.unobserve(entry.target);
+
   }
+
  });
+
 },{threshold:0.15});
 
 document.querySelectorAll('.reveal').forEach(el=>{
@@ -437,31 +813,40 @@ document.querySelectorAll('.reveal').forEach(el=>{
 });
 
 
-/* ЗОЛОТЫЕ ЛЕПЕСТКИ */
+/* ПАДАЮЩИЕ ЛЕПЕСТКИ */
 
 function createPetal(){
+
  const petal = document.createElement('span');
 
  petal.className = 'petal';
- petal.textContent = ['✧','❀','✦','·'][
-  Math.floor(Math.random()*4)
- ];
+
+ petal.textContent = [
+  '✧','❀','✦','❁','✿','·'
+ ][Math.floor(Math.random()*6)];
 
  petal.style.left = Math.random()*100+'vw';
- petal.style.fontSize = (12+Math.random()*12)+'px';
- petal.style.animationDuration = (8+Math.random()*8)+'s';
+
+ petal.style.fontSize =
+  (12+Math.random()*15)+'px';
+
+ petal.style.animationDuration =
+  (9+Math.random()*9)+'s';
 
  document.body.appendChild(petal);
 
- setTimeout(()=>petal.remove(),17000);
+ setTimeout(()=>{
+  petal.remove();
+ },19000);
+
 }
 
-setInterval(createPetal,700);
+setInterval(createPetal,650);
 
 
-/* YOUTUBE MUSIC */
+/* YOUTUBE PLAYER */
 
-let player;
+let player = null;
 let playerReady = false;
 let isPlaying = false;
 
@@ -470,16 +855,21 @@ const musicButton = document.getElementById('musicToggle');
 function onYouTubeIframeAPIReady(){
 
  player = new YT.Player('youtubePlayer',{
+
   width:'200',
-  height:'113',
+  height:'200',
+
   videoId:'rtOvBOTyX00',
+
   playerVars:{
    autoplay:0,
-   controls:1,
+   controls:0,
    playsinline:1,
    rel:0
   },
+
   events:{
+
    onReady:function(){
     playerReady = true;
    },
@@ -487,35 +877,57 @@ function onYouTubeIframeAPIReady(){
    onStateChange:function(event){
 
     if(event.data === YT.PlayerState.PLAYING){
+
      isPlaying = true;
+
      musicButton.textContent = 'Ⅱ';
      musicButton.classList.add('playing');
+
     }
 
     if(
      event.data === YT.PlayerState.PAUSED ||
      event.data === YT.PlayerState.ENDED
     ){
+
      isPlaying = false;
+
      musicButton.textContent = '♫';
      musicButton.classList.remove('playing');
+
     }
+
+   },
+
+   onError:function(){
+    musicButton.textContent = '♫';
+    musicButton.classList.remove('playing');
+    alert('YouTube не удалось загрузить эту песню. Попробуйте открыть сайт ещё раз.');
    }
+
   }
+
  });
+
 }
 
 musicButton.addEventListener('click',function(){
 
  if(!playerReady){
+
   alert('Музыка загружается. Попробуйте ещё раз через несколько секунд.');
   return;
+
  }
 
  if(isPlaying){
+
   player.pauseVideo();
+
  }else{
+
   player.playVideo();
+
  }
 
 });
