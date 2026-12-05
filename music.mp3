@@ -1,8 +1,0 @@
-<audio id="music" src="./music.mp3" loop></audio>
-
-<button id="musicBtn" onclick="
-  const music = document.getElementById('music');
-  music.play();
-">
-  🎵
-</button>
