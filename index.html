@@ -157,72 +157,26 @@ footer{
  </div>
 </section>
 
+
 <section class="paper reveal">
  <p>БІЗДІҢ ӘУЕНІМІЗ</p>
  <h3>A Thousand Years</h3>
  <p>Christina Perri</p>
- <button class="music" onclick="window.open('https://www.youtube.com/results?search_query=Christina+Perri+A+Thousand+Years','_blank')">
+
+ <audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+ </audio>
+
+ <button class="music" onclick="
+ const music=document.getElementById('bgMusic');
+ if(music.paused){
+   music.play();
+   this.textContent='Ⅱ ТОҚТАТУ';
+ }else{
+   music.pause();
+   this.textContent='♫ ТЫҢДАУ';
+ }
+ ">
  ♫ ТЫҢДАУ
  </button>
 </section>
-
-<section class="reveal">
- <p>СІЗДІ КҮТЕМІЗ!</p>
- <h3>Қатысуыңызды растаңыз</h3>
- <p>Келетініңізді бізге алдын ала хабарлаңыз.</p>
- <a class="button"
- href="https://wa.me/77079262800?text=Сәлеметсіз%20бе!%20Қыз%20ұзату%20тойына%20қатысуымды%20растаймын."
- target="_blank">
- WHATSAPP АРҚЫЛЫ РАСТАУ ↗️
- </a>
-</section>
-
-<footer>
- Ақ тілегіміз қабыл болсын!
- <p style="font:11px Manrope;letter-spacing:3px">
- ҚЫЗ ҰЗАТУ · АҒИЛА · 2027
- </p>
-</footer>
-
-<script>
-const target = new Date('2027-02-27T19:00:00+05:00').getTime();
-
-function countdown(){
- let d=Math.max(0,target-Date.now());
- document.getElementById('days').textContent=
- String(Math.floor(d/86400000)).padStart(3,'0');
- document.getElementById('hours').textContent=
- String(Math.floor(d%86400000/3600000)).padStart(2,'0');
- document.getElementById('minutes').textContent=
- String(Math.floor(d%3600000/60000)).padStart(2,'0');
- document.getElementById('seconds').textContent=
- String(Math.floor(d%60000/1000)).padStart(2,'0');
-}
-countdown();
-setInterval(countdown,1000);
-
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(e=>{
-  if(e.isIntersecting){
-   e.target.classList.add('show');
-   observer.unobserve(e.target);
-  }
- });
-},{threshold:.15});
-
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-
-function createPetal(){
- const p=document.createElement('span');
- p.className='petal';
- p.textContent=['✧','❀','✦','·'][Math.floor(Math.random()*4)];
- p.style.left=Math.random()*100+'vw';
- p.style.fontSize=(12+Math.random()*12)+'px';
- p.style.animationDuration=(8+Math.random()*8)+'s';
- document.body.appendChild(p);
- setTimeout(()=>p.remove(),17000);
-}
-setInterval(createPetal,700);
-</script>
-</body>
-</html>
