@@ -138,6 +138,53 @@ p{line-height:1.8}
  letter-spacing:2px;
 }
 
+/* МУЗЫКА */
+
+.music-player{
+ position:fixed;
+ bottom:22px;
+ right:22px;
+ z-index:100;
+}
+
+#musicToggle{
+ width:54px;
+ height:54px;
+ border-radius:50%;
+ border:1px solid #bd9a62;
+ background:#fffaf1;
+ color:#a9854f;
+ font-size:27px;
+ cursor:pointer;
+ box-shadow:0 4px 20px #8b693d30;
+ transition:.3s;
+}
+
+#musicToggle:hover{transform:scale(1.1)}
+
+#musicToggle.playing{
+ animation:musicPulse 2s infinite;
+}
+
+@keyframes musicPulse{
+ 50%{box-shadow:0 0 0 9px #bd9a6220}
+}
+
+/* НЕБОЛЬШОЙ YOUTUBE-ПЛЕЕР */
+
+.youtube-container{
+ position:fixed;
+ bottom:90px;
+ right:15px;
+ width:200px;
+ height:113px;
+ z-index:99;
+ opacity:0.01;
+ pointer-events:none;
+ overflow:hidden;
+ border-radius:10px;
+}
+
 .button{
  display:inline-block;
  padding:16px 28px;
@@ -198,34 +245,6 @@ footer{
  to{text-shadow:0 0 30px #c69e5b}
 }
 
-.music-player{
- position:fixed;
- bottom:22px;
- right:22px;
- z-index:10000;
-}
-
-#musicToggle{
- width:54px;
- height:54px;
- border-radius:50%;
- border:1px solid #bd9a62;
- background:#fffaf1;
- color:#a9854f;
- font-size:27px;
- cursor:pointer;
- box-shadow:0 4px 20px #8b693d30;
- transition:.3s;
-}
-
-#musicToggle.playing{
- animation:musicPulse 2s infinite;
-}
-
-@keyframes musicPulse{
- 50%{box-shadow:0 0 0 9px #bd9a6220}
-}
-
 @media(max-width:450px){
  .countdown{gap:7px}
  .countdown div{min-width:58px}
@@ -249,24 +268,36 @@ footer{
 
 <header class="hero">
  <div class="frame"></div>
+
  <div class="content">
-  <div class="kicker">АҚ ТІЛЕК • МАХАББАТ • БАҚЫТ</div>
+  <div class="kicker">
+   АҚ ТІЛЕК • МАХАББАТ • БАҚЫТ
+  </div>
+
   <div class="line"></div>
+
   <p>Сіздерді шақырамыз</p>
+
   <h1>Ағила</h1>
   <h2>Қыз ұзату</h2>
+
   <div class="line"></div>
+
   <p class="intro">
    Өмірімнің ең әдемі сәттерінің бірінде<br>
    сіздерді жанымнан көргім келеді.
   </p>
-  <p class="date">27 АҚПАН 2027 · 19:00</p>
+
+  <p class="date">
+   27 АҚПАН 2027 · 19:00
+  </p>
  </div>
 </header>
 
 <section class="paper reveal">
  <p>ҚУАНЫШЫМЫЗҒА ОРТАҚ БОЛЫҢЫЗ</p>
  <h3>Той салтанаты</h3>
+
  <p>
   Сіздерді ақ дастарханымыздың қадірлі қонағы<br>
   болып, қуанышымызды бірге бөлісуге шақырамыз.
@@ -278,11 +309,13 @@ footer{
    <strong>27 ақпан 2027</strong>
    Күні
   </div>
+
   <div class="card">
    ◷
    <strong>19:00</strong>
    Уақыты
   </div>
+
   <div class="card">
    ⌖
    <strong>Hanshaym Hall</strong>
@@ -296,10 +329,25 @@ footer{
  <h3>Кері санақ</h3>
 
  <div class="countdown">
-  <div><strong id="days">000</strong><small>КҮН</small></div>
-  <div><strong id="hours">00</strong><small>САҒАТ</small></div>
-  <div><strong id="minutes">00</strong><small>МИНУТ</small></div>
-  <div><strong id="seconds">00</strong><small>СЕКУНД</small></div>
+  <div>
+   <strong id="days">000</strong>
+   <small>КҮН</small>
+  </div>
+
+  <div>
+   <strong id="hours">00</strong>
+   <small>САҒАТ</small>
+  </div>
+
+  <div>
+   <strong id="minutes">00</strong>
+   <small>МИНУТ</small>
+  </div>
+
+  <div>
+   <strong id="seconds">00</strong>
+   <small>СЕКУНД</small>
+  </div>
  </div>
 </section>
 
@@ -313,28 +361,32 @@ footer{
 <section class="reveal">
  <p>СІЗДІ КҮТЕМІЗ!</p>
  <h3>Қатысуыңызды растаңыз</h3>
+
  <p>Келетініңізді бізге алдын ала хабарлаңыз.</p>
 
- <a class="button"
- href="https://wa.me/77079262800?text=Сәлеметсіз%20бе!%20Қыз%20ұзату%20тойына%20қатысуымды%20растаймын."
- target="_blank" rel="noopener">
- WHATSAPP АРҚЫЛЫ РАСТАУ ↗️
+ <a
+  class="button"
+  href="https://wa.me/77079262800?text=Сәлеметсіз%20бе!%20Қыз%20ұзату%20тойына%20қатысуымды%20растаймын."
+  target="_blank"
+  rel="noopener">
+  WHATSAPP АРҚЫЛЫ РАСТАУ ↗️
  </a>
 </section>
 
 <footer>
  Ақ тілегіміз қабыл болсын!
+
  <p style="font:11px Manrope;letter-spacing:3px">
   ҚЫЗ ҰЗАТУ · АҒИЛА · 2027
  </p>
 </footer>
 
 <!-- YOUTUBE PLAYER -->
-<div id="youtube-player"
- style="position:fixed;width:1px;height:1px;left:-10px;bottom:0;overflow:hidden;">
+
+<div class="youtube-container">
+ <div id="youtubePlayer"></div>
 </div>
 
-<!-- MUSIC BUTTON -->
 <div class="music-player">
  <button id="musicToggle" aria-label="Включить музыку">♫</button>
 </div>
@@ -343,107 +395,130 @@ footer{
 
 <script>
 
+/* ОБРАТНЫЙ ОТСЧЁТ */
+
+const target = new Date(
+ '2027-02-27T19:00:00+05:00'
+).getTime();
+
+function countdown(){
+ const remaining = Math.max(0, target - Date.now());
+
+ document.getElementById('days').textContent =
+  String(Math.floor(remaining / 86400000)).padStart(3,'0');
+
+ document.getElementById('hours').textContent =
+  String(Math.floor(remaining % 86400000 / 3600000)).padStart(2,'0');
+
+ document.getElementById('minutes').textContent =
+  String(Math.floor(remaining % 3600000 / 60000)).padStart(2,'0');
+
+ document.getElementById('seconds').textContent =
+  String(Math.floor(remaining % 60000 / 1000)).padStart(2,'0');
+}
+
+countdown();
+setInterval(countdown,1000);
+
+
+/* ПОЯВЛЕНИЕ БЛОКОВ */
+
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.15});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+ observer.observe(el);
+});
+
+
+/* ЗОЛОТЫЕ ЛЕПЕСТКИ */
+
+function createPetal(){
+ const petal = document.createElement('span');
+
+ petal.className = 'petal';
+ petal.textContent = ['✧','❀','✦','·'][
+  Math.floor(Math.random()*4)
+ ];
+
+ petal.style.left = Math.random()*100+'vw';
+ petal.style.fontSize = (12+Math.random()*12)+'px';
+ petal.style.animationDuration = (8+Math.random()*8)+'s';
+
+ document.body.appendChild(petal);
+
+ setTimeout(()=>petal.remove(),17000);
+}
+
+setInterval(createPetal,700);
+
+
 /* YOUTUBE MUSIC */
 
 let player;
 let playerReady = false;
+let isPlaying = false;
+
+const musicButton = document.getElementById('musicToggle');
 
 function onYouTubeIframeAPIReady(){
- player = new YT.Player('youtube-player',{
-  height:'1',
-  width:'1',
+
+ player = new YT.Player('youtubePlayer',{
+  width:'200',
+  height:'113',
   videoId:'rtOvBOTyX00',
   playerVars:{
+   autoplay:0,
+   controls:1,
    playsinline:1,
-   controls:0,
    rel:0
   },
   events:{
    onReady:function(){
-    playerReady=true;
+    playerReady = true;
    },
-   onStateChange:function(event){
-    const btn=document.getElementById('musicToggle');
 
-    if(event.data===YT.PlayerState.PLAYING){
-     btn.classList.add('playing');
-     btn.textContent='Ⅱ';
-    }else{
-     btn.classList.remove('playing');
-     btn.textContent='♫';
+   onStateChange:function(event){
+
+    if(event.data === YT.PlayerState.PLAYING){
+     isPlaying = true;
+     musicButton.textContent = 'Ⅱ';
+     musicButton.classList.add('playing');
+    }
+
+    if(
+     event.data === YT.PlayerState.PAUSED ||
+     event.data === YT.PlayerState.ENDED
+    ){
+     isPlaying = false;
+     musicButton.textContent = '♫';
+     musicButton.classList.remove('playing');
     }
    }
   }
  });
 }
 
-document.getElementById('musicToggle').addEventListener('click',function(){
+musicButton.addEventListener('click',function(){
 
  if(!playerReady){
   alert('Музыка загружается. Попробуйте ещё раз через несколько секунд.');
   return;
  }
 
- if(player.getPlayerState()===YT.PlayerState.PLAYING){
+ if(isPlaying){
   player.pauseVideo();
  }else{
   player.playVideo();
  }
 
 });
-
-/* COUNTDOWN */
-
-const target=new Date('2027-02-27T19:00:00+05:00').getTime();
-
-function countdown(){
- let d=Math.max(0,target-Date.now());
-
- document.getElementById('days').textContent=
- String(Math.floor(d/86400000)).padStart(3,'0');
-
- document.getElementById('hours').textContent=
- String(Math.floor(d%86400000/3600000)).padStart(2,'0');
-
- document.getElementById('minutes').textContent=
- String(Math.floor(d%3600000/60000)).padStart(2,'0');
-
- document.getElementById('seconds').textContent=
- String(Math.floor(d%60000/1000)).padStart(2,'0');
-}
-
-countdown();
-setInterval(countdown,1000);
-
-/* REVEAL */
-
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(e=>{
-  if(e.isIntersecting){
-   e.target.classList.add('show');
-   observer.unobserve(e.target);
-  }
- });
-},{threshold:.15});
-
-document.querySelectorAll('.reveal').forEach(el=>{
- observer.observe(el);
-});
-
-/* GOLDEN PETALS */
-
-function createPetal(){
- const p=document.createElement('span');
- p.className='petal';
- p.textContent=['✧','❀','✦','·'][Math.floor(Math.random()*4)];
- p.style.left=Math.random()*100+'vw';
- p.style.fontSize=(12+Math.random()*12)+'px';
- p.style.animationDuration=(8+Math.random()*8)+'s';
- document.body.appendChild(p);
- setTimeout(()=>p.remove(),17000);
-}
-
-setInterval(createPetal,700);
 
 </script>
 
