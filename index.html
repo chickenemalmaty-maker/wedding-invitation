@@ -53,7 +53,31 @@ footer{font:italic 24px 'Cormorant Garamond',serif;color:#a17b3e;padding:20px 0 
 @keyframes comet{0%{left:-15%;top:17%;opacity:0}10%{opacity:1}85%{opacity:1}100%{left:115%;top:35%;opacity:0}}
 @media(max-width:480px){main{padding-top:100px}.detail{min-width:calc(50% - 10px);padding:16px 10px}.countdown{gap:5px}.countdown div{min-width:57px}.countdown b{font-size:35px}.sheep-scene{height:145px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
-</style>
+
+/* интерактивный новогодний квест */
+.quest{max-width:650px;margin:26px auto 36px;padding:30px 24px 28px;background:linear-gradient(145deg,#fffdf8ed,#f2e6cfed);border:1px solid #c7a96e;box-shadow:0 18px 55px #92764a24;position:relative;overflow:hidden}
+.quest:before,.quest:after{content:"✧";position:absolute;color:#c19a55;font-size:28px;opacity:.55}.quest:before{top:10px;left:14px}.quest:after{right:14px;bottom:10px}
+.quest-kicker{font-size:9px;letter-spacing:4px;color:#a17b3e;text-transform:uppercase}
+.quest h3{font:500 34px 'Cormorant Garamond',serif;margin:12px 0;color:#80653d}
+.quest p{line-height:1.75;color:#806b4b}
+.quest-progress{height:4px;background:#e7d9bd;margin:20px auto;max-width:390px;border-radius:5px;overflow:hidden}
+.quest-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c5a05d,#f0d99e);transition:width .5s}
+.quest-count{font-size:10px;letter-spacing:2px;color:#a17b3e}
+.quest-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px;margin:22px auto}
+.quest-btn{border:1px solid #c9ad78;background:#fffdf8;color:#80653d;padding:14px 12px;font:500 13px Manrope,sans-serif;cursor:pointer;transition:.25s;min-height:54px}
+.quest-btn:hover{background:#ead9b7;transform:translateY(-2px);box-shadow:0 7px 18px #a98b5630}
+.quest-btn:focus-visible{outline:2px solid #9b743b;outline-offset:3px}
+.quest-reveal{min-height:54px;margin:14px auto 0;color:#9b753c;font:italic 20px 'Cormorant Garamond',serif}
+.quest-next{display:none;margin:12px auto 0;background:#b38a45;color:#fffdf8;border:0;padding:14px 26px;letter-spacing:1px;cursor:pointer;font:500 11px Manrope,sans-serif}
+.quest-next.show{display:inline-block}
+.quest-final{display:none;padding:18px 10px 4px;animation:questAppear .8s both}
+.quest-final.show{display:block}
+.quest-final strong{font:500 27px 'Cormorant Garamond',serif;color:#a17b3e}
+.quest-final .seal{font-size:36px;display:block;margin:10px}
+.quest-door{display:inline-block;margin:8px 4px;padding:9px 13px;border:1px dashed #c7a96e;color:#a17b3e;font-size:11px}
+@keyframes questAppear{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:480px){.quest{padding:26px 15px}.quest-options{grid-template-columns:1fr}.quest h3{font-size:29px}}
+\n</style>
 </head>
 <body>
 <div class="lights" aria-hidden="true"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
@@ -63,7 +87,28 @@ footer{font:italic 24px 'Cormorant Garamond',serif;color:#a17b3e;padding:20px 0 
  <div class="ornament">✦ ❄ ✦</div>
  <h1>Новый год</h1>
  <h2>в гостях у Розы и Азата</h2>
- <div class="sheep-scene" aria-label="Прыгающая новогодняя овечка">
+
+ <section class="quest" id="quest" aria-live="polite">
+  <div class="quest-kicker">Секретное приглашение • 2027</div>
+  <h3>А ты готов(а) к чуду?</h3>
+  <p id="questIntro">Это не обычное приглашение. Чтобы открыть все секреты новогодней ночи, пройди маленький праздничный квест. За каждым ответом — новое открытие ✨</p>
+  <div class="quest-progress"><span id="questBar"></span></div>
+  <div class="quest-count" id="questCount">НАЧАЛО ПРИКЛЮЧЕНИЯ</div>
+  <div class="quest-options" id="questOptions">
+   <button class="quest-btn" data-start="1">Открыть первое чудо ✨</button>
+  </div>
+  <div class="quest-reveal" id="questReveal"></div>
+  <button class="quest-next" id="questNext">Открыть следующий секрет →</button>
+  <div class="quest-final" id="questFinal">
+   <span class="seal">🎁</span>
+   <strong>Сюрприз! Ты приглашён(а)!</strong>
+   <p>Роза и Азат ждут тебя на тёплый новогодний вечер!</p>
+   <div><span class="quest-door">🎄 1 января 2027</span><span class="quest-door">🕔 17:00</span></div>
+   <p>📍 Дома у Розы и Азата</p>
+   <p>Сохрани дату — впереди уют, смех и много волшебства ❤️</p>
+  </div>
+ </section>
+\n <div class="sheep-scene" aria-label="Прыгающая новогодняя овечка">
   <div class="orbit"></div>
   <svg class="sheep" viewBox="0 0 160 130" role="img" aria-label="Милая овечка в золотой новогодней шапочке">
    <g class="wool">
@@ -105,7 +150,39 @@ footer{font:italic 24px 'Cormorant Garamond',serif;color:#a17b3e;padding:20px 0 
 <script>
 const target=new Date('2027-01-01T17:00:00+05:00').getTime();
 function tick(){let n=Math.max(0,target-Date.now());document.getElementById('days').textContent=String(Math.floor(n/86400000)).padStart(3,'0');document.getElementById('hours').textContent=String(Math.floor(n%86400000/3600000)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(n%3600000/60000)).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor(n%60000/1000)).padStart(2,'0')}
-tick();setInterval(tick,1000);
+tick();setInterval(tick,1000);\n
+const questSteps=[
+ {q:'Первый секрет: что создаёт настоящее новогоднее настроение?',a:['Смех и близкие люди ❤️','Только подарки 🎁','Мандарины и оливье 🍊','Всё вместе! ✨'],r:'Правильно: волшебство начинается с людей, которые рядом.'},
+ {q:'Второй секрет: что лучше взять с собой?',a:['Хорошее настроение','Танцы до утра','Аппетит на вкусности','Всё перечисленное! 😄'],r:'Именно! Остальное Роза и Азат уже приготовят.'},
+ {q:'Третий секрет: какое желание загадаешь?',a:['Побольше счастья','Путешествий и приключений','Любви и здоровья','Пусть сбудется самое заветное ✨'],r:'Пусть каждое доброе желание обязательно найдёт дорогу к тебе!'},
+ {q:'Последний вопрос: готов(а) открыть главное?',a:['Да! Открывай! 🎉','Я уже заинтригован(а)!','Конечно, скорее!','Очень жду сюрприз!'],r:'Тогда приготовься… самое главное открытие уже здесь!'}
+];
+let questStep=-1;
+const qOptions=document.getElementById('questOptions'),qReveal=document.getElementById('questReveal'),qNext=document.getElementById('questNext');
+function showQuestStep(){
+ const s=questSteps[questStep];
+ document.getElementById('questIntro').textContent=s.q;
+ document.getElementById('questCount').textContent='СЕКРЕТ '+(questStep+1)+' ИЗ 4';
+ document.getElementById('questBar').style.width=((questStep+1)*25)+'%';
+ qOptions.innerHTML='';
+ s.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='quest-btn';b.textContent=answer;b.addEventListener('click',()=>{[...qOptions.children].forEach(x=>x.disabled=true);b.style.background='#f0e3c8';qReveal.textContent=s.r;qNext.classList.add('show');});qOptions.appendChild(b)});
+ qReveal.textContent='Выбери ответ — и открой следующий секрет.';
+ qNext.classList.remove('show');
+}
+document.querySelector('[data-start]').addEventListener('click',()=>{questStep=0;showQuestStep()});
+qNext.addEventListener('click',()=>{
+ if(questStep<3){questStep++;showQuestStep();}
+ else{
+  document.getElementById('questIntro').textContent='Все секреты раскрыты — и вот самое главное!';
+  document.getElementById('questCount').textContent='ПРИГЛАШЕНИЕ ОТКРЫТО';
+  document.getElementById('questBar').style.width='100%';
+  qOptions.innerHTML='';qReveal.textContent='';
+  qNext.classList.remove('show');
+  document.getElementById('questFinal').classList.add('show');
+  document.getElementById('questFinal').scrollIntoView({behavior:'smooth',block:'center'});
+ }
+});
+
 function snow(){const s=document.createElement('span');s.className='snow';s.textContent=['❄','✧','❅','✦'][Math.floor(Math.random()*4)];s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*17)+'px';s.style.opacity=.35+Math.random()*.6;s.style.animationDuration=(7+Math.random()*9)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),17000)}
 setInterval(snow,260);
 function sparkle(){const s=document.createElement('span');s.className='spark';s.textContent=['✦','✧','❋'][Math.floor(Math.random()*3)];s.style.left=(8+Math.random()*84)+'vw';s.style.top=(12+Math.random()*72)+'vh';s.style.fontSize=(12+Math.random()*22)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),2600)}
