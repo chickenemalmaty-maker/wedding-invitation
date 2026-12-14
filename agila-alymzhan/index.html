@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee7dc">
+<title>Ағыла & Алымжан — Үйлену тойына шақыру</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eee8de;--paper:#f8f5ef;--ink:#55483d;--muted:#8b7d70;--gold:#ad906b;--line:#d7c8b5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif;font-weight:300}
+.page{max-width:760px;margin:0 auto;padding:18px}.sheet{background:var(--paper);border:1px solid var(--gold);outline:1px solid #ad906655;outline-offset:-7px;min-height:calc(100vh - 36px);overflow:hidden}
+.cover{min-height:calc(100svh - 36px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 25px;position:relative}
+.cover:before,.cover:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ad906644;border-radius:50%;top:-115px}.cover:after{width:260px;height:260px;top:-140px}
+.eyebrow{font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.flower{color:var(--gold);font-size:27px;margin:27px 0}
+.names{font:300 clamp(55px,11vw,88px)/.9 "Cormorant Garamond",serif;letter-spacing:-.025em;margin:15px 0;color:#685548}
+.amp{display:block;font-size:.6em;font-style:italic;color:var(--gold);margin:13px}
+.cover-copy{font:italic 20px/1.6 "Cormorant Garamond",serif;color:var(--muted);max-width:390px;margin:24px auto}
+.open{border:1px solid var(--gold);background:transparent;color:var(--ink);padding:14px 25px;margin-top:28px;font:10px Manrope;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.open:hover,.btn:hover{background:var(--gold);color:white}
+.content{display:none}.content.show{display:block;animation:rise .9s ease both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.section{padding:75px 24px;text-align:center;position:relative}.section.alt{background:#eee7dc}
+.section h2{font:400 clamp(36px,8vw,54px)/1.05 "Cormorant Garamond",serif;margin:18px 0;color:#665548}
+.copy{font:18px/1.8 "Cormorant Garamond",serif;color:var(--muted);max-width:510px;margin:18px auto}
+.date{font:400 clamp(36px,8vw,54px) "Cormorant Garamond",serif;letter-spacing:.04em;color:#76614e;margin:16px 0}
+.small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.countdown{display:flex;justify-content:center;gap:clamp(14px,5vw,35px);margin:34px auto 0}
+.countdown strong{display:block;font:400 34px "Cormorant Garamond",serif;color:#76614e}.countdown span{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.venue{font:400 34px "Cormorant Garamond",serif;margin:17px 0 8px}.address{font:13px/1.8 Manrope;color:var(--muted);max-width:400px;margin:0 auto}
+.btn{display:inline-block;margin:22px 7px 0;padding:14px 21px;border:1px solid var(--gold);color:var(--ink);text-decoration:none;font:10px Manrope;letter-spacing:.13em;text-transform:uppercase}
+.rsvp{background:#e8dfd3}.rsvp .copy{font-size:19px}
+.footer{padding:40px 20px;text-align:center;color:var(--gold);font:italic 23px "Cormorant Garamond",serif}
+.rule{width:85px;height:1px;background:var(--gold);margin:28px auto}
+.botanical{width:120px;height:90px;margin:25px auto 0;opacity:.65}
+@media(max-width:480px){.page{padding:9px}.sheet{min-height:calc(100svh - 18px)}.cover{min-height:calc(100svh - 18px);padding:55px 18px}.section{padding:60px 20px}.countdown{gap:13px}.countdown strong{font-size:29px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page"><main class="sheet">
+<section class="cover" id="cover">
+<div class="eyebrow">MARGO INVITE · Үйлену тойына шақыру</div>
+<div class="flower">✧</div>
+<div class="eyebrow">Құрметті қонақтар!</div>
+<h1 class="names">Ағыла <span class="amp">&</span> Алымжан</h1>
+<p class="cover-copy">Өміріміздің ең әдемі күнінде Сізді қуанышымызға ортақ болуға шақырамыз.</p>
+<div class="rule"></div>
+<div class="small">17 · 07 · 2027 &nbsp; | &nbsp; 18:00</div>
+<button class="open" id="openInvite">Шақыруды ашу</button>
+<svg class="botanical" viewBox="0 0 120 90" fill="none" aria-hidden="true"><path d="M60 86C58 60 64 35 84 9M61 69C43 58 31 43 25 26M67 48C83 50 95 43 103 30M55 60C43 67 31 67 19 62" stroke="#ad906b" stroke-width="1"/><path d="M82 12C69 9 66 20 72 26C83 26 88 20 82 12ZM26 28C14 18 7 27 13 36C23 39 29 36 26 28ZM101 31C100 18 112 17 116 26C114 36 108 39 101 31ZM20 62C8 53 1 62 8 71C18 73 23 70 20 62Z" stroke="#ad906b" stroke-width="1"/></svg>
+</section>
+<div class="content" id="content">
+<section class="section">
+<div class="eyebrow">Біздің қуанышымызға ортақ болыңыз</div>
+<div class="flower">❦</div>
+<h2>Құрметті ағайын-туыс,<br>дос-жаран!</h2>
+<p class="copy">Сіздерді өміріміздегі ерекше күн — үйлену тойымыздың салтанатына шақырамыз. Ақ тілектеріңізді арнап, қуанышымызды бірге бөліссеңіздер, біз үшін үлкен бақыт.</p>
+<div class="names" style="font-size:clamp(43px,9vw,65px)">Ағыла <span class="amp">&</span> Алымжан</div>
+</section>
+<section class="section alt">
+<div class="eyebrow">Той салтанаты</div>
+<h2>Күнді белгілеп қойыңыз</h2>
+<div class="date">17 шілде 2027</div>
+<div class="small">Сенбі · Басталуы 18:00</div>
+<div class="rule"></div>
+<div class="eyebrow">Тойға дейін қалды</div>
+<div class="countdown">
+<div><strong id="days">—</strong><span>Күн</span></div>
+<div><strong id="hours">—</strong><span>Сағат</span></div>
+<div><strong id="minutes">—</strong><span>Минут</span></div>
+<div><strong id="seconds">—</strong><span>Секунд</span></div>
+</div>
+</section>
+<section class="section">
+<div class="eyebrow">Мекенжайымыз</div>
+<div class="flower">✧</div>
+<div class="venue">Hanshaiym Hall</div>
+<p class="address">Бесағаш ауылы, Райымбек батыр көшесі, 145А</p>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hanshaiym+Hall%2C+Райымбек+батыр+145А%2C+Бесағаш" target="_blank" rel="noopener">Картадан көру ↗</a>
+</section>
+<section class="section rsvp">
+<div class="eyebrow">Қатысуыңызды растаңыз</div>
+<h2>Сізді асыға күтеміз!</h2>
+<p class="copy">Тойымызға келетініңізді төмендегі батырма арқылы хабарлауыңызды сұраймыз.</p>
+<a class="btn" href="https://wa.me/77075879095?text=Сәлеметсіз%20бе!%20Ағыла%20мен%20Алымжанның%20тойына%20қатысуымды%20растаймын." target="_blank" rel="noopener">Қатысуымды растау · WhatsApp</a>
+</section>
+<div class="footer">Ізгі тілекпен, Ағыла мен Алымжан ✧<div class="small" style="margin-top:14px">MARGO INVITE</div></div>
+</div>
+</main></div>
+<script>
+const target=new Date("2027-07-17T18:00:00+05:00").getTime();
+function tick(){const left=Math.max(0,target-Date.now());document.getElementById("days").textContent=Math.floor(left/86400000);document.getElementById("hours").textContent=String(Math.floor(left%86400000/3600000)).padStart(2,"0");document.getElementById("minutes").textContent=String(Math.floor(left%3600000/60000)).padStart(2,"0");document.getElementById("seconds").textContent=String(Math.floor(left%60000/1000)).padStart(2,"0")}
+tick();setInterval(tick,1000);
+document.getElementById("openInvite").addEventListener("click",()=>{document.getElementById("content").classList.add("show");document.getElementById("content").scrollIntoView({behavior:"smooth"})});
+</script>
+</body>
+</html>
